@@ -48,9 +48,7 @@ public sealed class DevelopmentSecurityController(
         return Ok(new
         {
             protectedPayload,
-            contentType = "application/json",
-            protection = "ASP.NET Core Data Protection",
-            purpose = PayloadPurpose
+            contentType = "application/json"
         });
     }
 
