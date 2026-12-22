@@ -9,6 +9,7 @@ using BackendCore.Security;
 using BackendCore.EnterpriseApi;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.DataProtection;
+using Microsoft.OpenApi;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.AspNetCore.OData.Extensions;
 using Microsoft.AspNetCore.OData;
@@ -20,7 +21,17 @@ if (builder.Environment.IsDevelopment())
 {
     builder.Services.AddEndpointsApiExplorer();
     builder.Services.AddSwaggerGen(options =>
-        options.SwaggerDoc("v1", new() { Title = "BackendCore Enterprise API", Version = "v1" }));
+    {
+        options.SwaggerDoc("v1", new() { Title = "BackendCore Enterprise API", Version = "v1" });
+        options.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme
+        {
+            Name = "Authorization",
+            Type = SecuritySchemeType.Http,
+            Scheme = "bearer",
+            BearerFormat = "JWT",
+            In = ParameterLocation.Header
+        });
+    });
 }
 builder.Configuration.AddKeyPerFile("/run/backendcore-config", optional: true);
 builder.Logging.ClearProviders();
