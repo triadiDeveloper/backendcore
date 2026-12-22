@@ -8,6 +8,14 @@
 - API Release build: PASS, 0 warnings/errors.
 - Focused architecture/TOTP tests: PASS, 3 passed, 0 failed/skipped.
 
+## JSON masking Swagger verification — 2026-12-22
+
+- Added development-only `GET /api/v1/development/security/json-masking`.
+- Sensitive synthetic fields (`password`, `accessToken`, nested `recoveryCode`) returned as `***MASKED***`; safe `username` remained unchanged.
+- Swagger JSON returned HTTP 200 and included the masking endpoint.
+- Focused masking/architecture/TOTP tests: PASS, 4 passed, 0 failed/skipped.
+- API Release build rerun separately: PASS, 0 warnings/errors. API stopped after verification.
+
 ## Supplied baseline, not new session evidence
 
 - SDK: .NET SDK 10.0.403
