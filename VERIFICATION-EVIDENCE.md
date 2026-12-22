@@ -16,6 +16,14 @@
 - Focused masking/architecture/TOTP tests: PASS, 4 passed, 0 failed/skipped.
 - API Release build rerun separately: PASS, 0 warnings/errors. API stopped after verification.
 
+## Development payload protection Swagger verification — 2026-12-22
+
+- Added `POST /api/v1/development/security/payload/encrypt` using ASP.NET Core Data Protection with purpose `BackendCore.Development.Payload.v1`.
+- Added `POST /api/v1/development/security/payload/decrypt` for Development-only round-trip verification; invalid ciphertext returns a generic `400` response.
+- Localhost verification on `http://localhost:5080`: encrypted response returned HTTP 200 and opaque ciphertext did not contain the submitted plaintext; decrypt round-trip returned the original synthetic test payload.
+- API Release build: PASS, 0 warnings/errors.
+- Production/cloud configuration was not changed; the endpoints are guarded by the Development environment check.
+
 ## Supplied baseline, not new session evidence
 
 - SDK: .NET SDK 10.0.403
