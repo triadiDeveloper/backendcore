@@ -14,6 +14,6 @@ public sealed class CompanyODataController(CompanyService companies) : GenericOD
     public async Task<ActionResult<Page<CompanyRead>>> Get(CancellationToken ct)
     {
         var query = ReadBoundedQuery(Request, new HashSet<string>(StringComparer.Ordinal) { "Code", "Name" });
-        return Ok(await companies.ListAsync(new PageRequest(query.Offset, query.Limit, query.Search), ct));
+        return Ok(PageResponse(await companies.ListAsync(new PageRequest(query.Offset, query.Limit, query.Search), ct), query.Select, query.Count));
     }
 }

@@ -15,6 +15,6 @@ public sealed class EmployeeODataController(EmployeeService employees) : Generic
     {
         if (companyId == Guid.Empty) throw new BadHttpRequestException("Query parameter 'companyId' is required.");
         var query = ReadBoundedQuery(Request, new HashSet<string>(StringComparer.Ordinal) { "Code", "Name" });
-        return Ok(await employees.ListAsync(companyId, new PageRequest(query.Offset, query.Limit, query.Search), ct));
+        return Ok(PageResponse(await employees.ListAsync(companyId, new PageRequest(query.Offset, query.Limit, query.Search), ct), query.Select, query.Count));
     }
 }
