@@ -195,3 +195,10 @@ No old binaries/tool version substituted, no manual migration fabricated, no aud
 and no SQL connection/database changes. Existing six migration sets remain unchanged.
 Next prerequisite remains working trusted NuGet HTTPS, pinned EF restore and successful current
 build; then generate/review Jobs and incremental module migrations. Release HOLD.
+
+## Traceability gate retry — 2026-12-22
+
+- `scripts/Build.ps1`: **FAILED before build** at locked restore with `NU1004`; the test lock file is inconsistent with the changed `BackendCore.EnterpriseApi` project dependencies.
+- `scripts/Test.ps1`: **FAILED before test execution** for the same `NU1004` locked-restore condition.
+- The targeted Enterprise API Release build remains independently passed earlier in this increment, but it does not replace the repository-wide locked gate.
+- No requirement was promoted to accepted; release remains **HOLD** until the lock file is regenerated through the approved restore/security-audit workflow and full build/test rerun.
