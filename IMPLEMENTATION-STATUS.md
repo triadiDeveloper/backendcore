@@ -4,7 +4,8 @@ Target: 0.1.0-alpha.12. Release: **HOLD — incomplete**. Checkpoint: 2026-12-21
 No Git metadata supplied; no commit identity available.
 
 Seven projects exist: Domain, Application, Infrastructure, Security, EnterpriseApi, Worker,
-and BackendCore.Tests. OData and remaining required capabilities are not complete.
+and BackendCore.Tests. Generic OData is implemented as a bounded vertical slice; remaining
+required capabilities are not complete.
 
 Implemented source includes Company/Employee domain and use cases, scoped EF repositories,
 local business clock, explicit transactions with atomic metadata audit, SQL Identity mappings,

@@ -1,5 +1,13 @@
 # Verification Evidence
 
+## OData/controller increment — 2026-12-22
+
+- Added `Microsoft.AspNetCore.OData` 9.7.1 and a generic bounded OData controller base.
+- Added `GET /odata/companies` with authorization and allowlisted `$filter`, `$top`, `$skip` only.
+- Query execution delegates to `CompanyService`; no EF `IQueryable` or `DbContext` is exposed by the controller.
+- API Release build: PASS, 0 warnings/errors.
+- Focused architecture/TOTP tests: PASS, 3 passed, 0 failed/skipped.
+
 ## Supplied baseline, not new session evidence
 
 - SDK: .NET SDK 10.0.403
