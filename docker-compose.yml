@@ -1,0 +1,58 @@
+services:
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_PID: Developer
+      MSSQL_SA_PASSWORD: ${MSSQL_SA_PASSWORD:?Set a unique development-only bootstrap password in .env}
+    ports:
+      - "127.0.0.1:${SQL_PORT:-14333}:1433"
+    volumes:
+      - sql-data:/var/opt/mssql
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P \"$$MSSQL_SA_PASSWORD\" -C -Q 'SELECT 1' -b -o /dev/null"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 30s
+    networks: [backend]
+  api:
+    profiles: [api]
+    build:
+      context: .
+      dockerfile: Dockerfile.api
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      Application__TimeZone: Asia/Jakarta
+      Kestrel__Certificates__Default__Path: /run/secrets/api.pfx
+    ports:
+      - "127.0.0.1:${API_PORT:-7154}:8443"
+    volumes:
+      - ./local-secrets/api/config:/run/backendcore-config:ro
+      - ./local-secrets/api/api.pfx:/run/secrets/api.pfx:ro
+    depends_on:
+      sqlserver:
+        condition: service_healthy
+    networks: [backend, egress]
+    stop_grace_period: 30s
+  worker:
+    profiles: [worker]
+    build:
+      context: .
+      dockerfile: Dockerfile.worker
+    environment:
+      DOTNET_SYSTEM_GLOBALIZATION_INVARIANT: "false"
+      Application__TimeZone: Asia/Jakarta
+    volumes:
+      - ./local-secrets/worker/config:/run/backendcore-config:ro
+    depends_on:
+      sqlserver:
+        condition: service_healthy
+    networks: [backend, egress]
+    stop_grace_period: 30s
+volumes:
+  sql-data:
+networks:
+  backend:
+    internal: true
+  egress:

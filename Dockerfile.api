@@ -1,0 +1,13 @@
+FROM mcr.microsoft.com/dotnet/sdk:10.0.403 AS build
+WORKDIR /src
+COPY . .
+RUN dotnet restore hosts/BackendCore.EnterpriseApi/BackendCore.EnterpriseApi.csproj --locked-mode
+RUN dotnet publish hosts/BackendCore.EnterpriseApi/BackendCore.EnterpriseApi.csproj -c Release -o /out --no-restore
+
+FROM mcr.microsoft.com/dotnet/aspnet:10.0.16 AS runtime
+WORKDIR /app
+ENV ASPNETCORE_URLS=https://+:8443
+EXPOSE 8443
+COPY --from=build /out .
+USER $APP_UID
+ENTRYPOINT ["dotnet", "BackendCore.EnterpriseApi.dll"]

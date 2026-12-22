@@ -1,0 +1,17 @@
+<Solution>
+  <Folder Name="/hosts/">
+    <Project Path="hosts/BackendCore.EnterpriseApi/BackendCore.EnterpriseApi.csproj" />
+  </Folder>
+  <Folder Name="/src/">
+    <Project Path="src/BackendCore.Application/BackendCore.Application.csproj" />
+    <Project Path="src/BackendCore.Domain/BackendCore.Domain.csproj" />
+    <Project Path="src/BackendCore.Infrastructure/BackendCore.Infrastructure.csproj" />
+    <Project Path="src/BackendCore.Security/BackendCore.Security.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/BackendCore.Tests/BackendCore.Tests.csproj" />
+  </Folder>
+  <Folder Name="/workers/">
+    <Project Path="workers/BackendCore.Worker/BackendCore.Worker.csproj" />
+  </Folder>
+</Solution>

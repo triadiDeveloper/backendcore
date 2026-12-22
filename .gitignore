@@ -1,0 +1,9 @@
+**/bin/
+**/obj/
+artifacts/
+local-secrets/
+.env
+.env.*
+!.env.example
+.vs/
+.vscode/*.user

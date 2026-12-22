@@ -1,0 +1,9 @@
+**/bin
+**/obj
+.git
+.env*
+local-secrets
+artifacts
+TestResults
+**/*.pfx
+**/*.key
